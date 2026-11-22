@@ -1,0 +1,2 @@
+8b9a74c64d22cd55b7d4a0b6d3ad9b806e66875e605bdea6f7609e8bb126a2b2  LegacyEdgeSync-v1.1.0-test2-Win7-Win81-x64-MultiChannel.zip
+c4878d97fbe6f530d458ef693e854599976c2209b89241e93c7a1e141f3eeb2b  Edge109-Win7-ChannelInstaller-v0.1.0-test1-LocalGenerator.zip

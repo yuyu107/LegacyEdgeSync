@@ -1,35 +1,25 @@
 # Releases / 版本索引
 
-> **最新发布：v1.0（2026-10-26，视频演示版）** — 基于 v0.3-test8 自适应 x64 Hook，[完整 ZIP 下载](https://github.com/yuyu107/LegacyEdgeSync/releases/download/v1.0/LegacyEdgeSync-v1.0-Win7-Win81-Universal.zip) · [Release 正文](RELEASE-v1.0.md) · [更新说明](CHANGELOG-v1.0.md) · [验证清单](TESTING-v1.0.md)。发布不等于整包已完成实机回归。
+> **最新预发布：[v1.1.0-test2](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.1.0-test2)**，2026-11-23 前后已公开。**最新正式版：[v1.0](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.0)**。不要把 Pre-release 当成经过完整稳定性或安全审核的正式产品。
 
-本页区分**已发布的二进制包**与历史实验源码。不要将 `main` 分支源码版本误认为其对应的可下载 Release 已经通过实机验证。
+| Tag | 状态 | 主要内容 |
+| --- | --- | --- |
+| [`v1.1.0-test2`](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.1.0-test2) | **已发布 Pre-release** | Win7 SP1 / Win8.1 x64 的 Edge 109 四通道同步；配套 Win7 安装器本地生成工具 |
+| [`v1.1.0-test1`](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.1.0-test1) | 已发布 Pre-release | Win8.1 x64 四通道首次同步适配 |
+| [`v1.0`](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.0) | **已发布正式 Release** | Edge 109 Stable 109.0.1518.140 历史 x86/x64 构建，具体环境见原测试记录 |
+| [`v0.3-test7`](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v0.3-test7) | 已发布 Pre-release | 历史双架构启动与 Win7/8.1 Hook |
+| [`v0.1-test3`](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v0.1-test3) | 已发布 Pre-release | 最初 Win7 x64 同步兼容实验 |
 
-| Tag | 发布情况 | 附件 | 主要用途 |
-| --- | --- | --- | --- |
-| **[`v1.0`](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.0)** | **已发布正式 Release** | [v1.0 完整运行包](https://github.com/yuyu107/LegacyEdgeSync/releases/download/v1.0/LegacyEdgeSync-v1.0-Win7-Win81-Universal.zip) | 基于 v0.3-test8，x64 有界自适应 Hook，统一 x86/x64 启动；新构建仍待完整 Windows 回归 |
-| [`v0.3-test7`]](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v0.3-test7)** | **已发布 Pre-release** | [完整双架构测试包](https://github.com/yuyu107/LegacyEdgeSync/releases/download/v0.3-test7/LegacyEdgeSync-v0.3-test7-Win7-Win81-Universal-TEST.zip) | 统一架构选择、Win7/8.1 x64 双偏移 Hook、x86 三路径 Hook；本版整包仍待回归 |
-| [`v0.1-test3`](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v0.1-test3) | 已发布 Pre-release | [Win7 x64 实验包](https://github.com/yuyu107/LegacyEdgeSync/releases/download/v0.1-test3/Edge109-SyncFix-v0.1-test3-Win7-x64.zip) | 原 Win7 x64 同步修复验证版本 |
+## v1.1.0-test2 两个公开附件
 
-**尚未以独立 Release 形式发布的测试节点：**
+- [LegacyEdgeSync-v1.1.0-test2-Win7-Win81-x64-MultiChannel.zip](https://github.com/yuyu107/LegacyEdgeSync/releases/download/v1.1.0-test2/LegacyEdgeSync-v1.1.0-test2-Win7-Win81-x64-MultiChannel.zip) — Win7 SP1 / Win8.1 x64 四通道同步修复，附源码与状态脚本。
+- [Edge109-Win7-ChannelInstaller-v0.1.0-test1-LocalGenerator.zip](https://github.com/yuyu107/LegacyEdgeSync/releases/download/v1.1.0-test2/Edge109-Win7-ChannelInstaller-v0.1.0-test1-LocalGenerator.zip) — Win7 在线安装器的通道配置本地生成工具，**不包含微软 EXE**。
 
-- `v0.2-test3`：历史 x64 多语言双模式源码，保留于 [`src/`](../src/)。
-- `v0.3-test2`：Win7 x86 三路径 Hook 成功实验。
-- `v0.3-test3`：x86 新增原有配置模式与多语言；相关源码见 [`src/x86/`](../src/x86/)。
-- `v0.3-test8`：x64 自适应匹配器 13 组离线逻辑测试通过，已成为已发布 v1.0 的基线；新 DLL 尚待 Windows 回归。
-- `v0.3-test6`：Win8.1 x64 的 `base+0x45` 修复成功；已被整合进 v0.3-test7 的 x64 Hook。
+## 文档
 
-## 相关文档
+- [本次 Release 原文](RELEASE-v1.1.0-test2.md) · [更新记录](CHANGELOG-v1.1.0-test2.md) · [兼容性与回归](TESTING-v1.1.0-test2.md)
+- [Win7 通道安装器说明与第三方参考来源](EDGE109-WIN7-CHANNEL-INSTALLER.md) · [常见问题](FAQ-v1.1.0-test2.md)
+- [SHA-256](SHA256SUMS-v1.1.0-test2.txt)
+- [v1.0 历史发行说明](RELEASE-v1.0.md) · [历史回归清单](TESTING-v1.0.md)
 
-- [v1.0 Release 正文](RELEASE-v1.0.md)
-- [v1.0 更新记录](CHANGELOG-v1.0.md)
-- [v1.0 回归清单](TESTING-v1.0.md)
-- [v1.0 SHA-256](SHA256SUMS-v1.0.txt)
-
-- [v0.3-test7 Release 正文](RELEASE-v0.3-test7.md)
-- [v0.3-test7 更新记录](CHANGELOG-v0.3-test7.md)
-- [v0.3-test7 回归清单](TESTING-v0.3-test7.md)
-- [v0.3-test7 SHA-256](SHA256SUMS-v0.3-test7.txt)
-- [v0.1-test3 历史 Release 说明](RELEASE_NOTES.md)
-- [研究日志](RESEARCH.md)
-
-**所有发布均属实验用途**。用户应严格核对 Edge `109.0.1518.140` 版本及 PE 架构，不建议通过关闭安全软件或同步敏感信息来进行测试。
+**边界：** v1.1.0-test2 四通道仅支持指定 x64 构建。实机同步反馈不等于完整跨设备双向验证或长期稳定性承诺；Edge 109 不会因此获得新安全更新。

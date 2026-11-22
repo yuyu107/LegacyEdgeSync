@@ -3,36 +3,55 @@
 **Windows 7 / Windows 8.1 上 Microsoft Edge 109 云同步兼容性研究工具**  
 *Experimental Microsoft Edge 109 sync compatibility fix for legacy Windows.*
 
-[![Release](https://img.shields.io/github/v/release/yuyu107/LegacyEdgeSync?label=release)](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.0)
+[![Release](https://img.shields.io/github/v/release/yuyu107/LegacyEdgeSync?label=release)](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.1.0-test2)
 [![Windows](https://img.shields.io/badge/Windows-7%20%2F%208.1-blue)](#兼容性与验证情况)
 [![Architectures](https://img.shields.io/badge/Edge-x86%20%2F%20x64-blue)](#兼容性与验证情况)
 [![Experimental](https://img.shields.io/badge/status-experimental-orange)](#注意事项和已知问题)
 
 > [!WARNING]
-> **本项目是实验性兼容性研究，未完成安全审计，也不能替代受安全支持的浏览器。** 目标仅为 **Microsoft Edge 109.0.1518.140** 的特定 x86/x64 构建。Edge 109 已停止安全更新；请在隔离虚拟机中使用测试账户，勿同步真实密码或支付信息。360 曾对启动器报告启发式风险，尚无厂商复核结论。
+> **本项目是实验性兼容性研究，未完成安全审计，也不能替代受安全支持的浏览器。** 当前新测试包仅针对四个明确列出的 Edge 109 x64 构建；历史 v1.0 支持 Stable 的指定 x86/x64 构建。Edge 109 已停止安全更新；请在隔离虚拟机中使用测试账户，勿同步真实密码或支付信息。360 曾对启动器报告启发式风险，尚无厂商复核结论。
 
 
 > [!IMPORTANT]
-> **v1.0 视频演示版已于 2026-10-26 正式发布。** 基于 v0.3-test8 自适应识别测试构建整理，Release 已公开并附带完整 ZIP；**正式发布不代表已完成所有 Windows 环境的稳定性和安全验证**。请阅读 [v1.0 Release 说明](docs/RELEASE-v1.0.md) 与 [回归清单](docs/TESTING-v1.0.md)。
+> **最新测试版：[`v1.1.0-test2`](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.1.0-test2) 已发布（Pre-release）。** Windows 7 SP1 x64 / Windows 8.1 x64 的四个指定 Edge 109 构建均收到云同步成功的实机反馈。仍保留 [v1.0 正式版](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.0) 供旧版 x86/x64 Stable 用户使用。发布不等于获得安全认证。
 
 ## 下载当前版本
 
-**当前最新版本：[LegacyEdgeSync v1.0](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.0)**（Windows 7 / 8.1 · Edge 109 x86/x64）。
-
-| 下载 | 说明 |
+| 附件 | 系统与用途 |
 | --- | --- |
-| **[v1.0 完整运行包](https://github.com/yuyu107/LegacyEdgeSync/releases/download/v1.0/LegacyEdgeSync-v1.0-Win7-Win81-Universal.zip)** | 统一架构选择器、x86/x64 启动器、Hook DLL、诊断/备份脚本和回退组件；请完整解压 |
-| [全部 Releases](https://github.com/yuyu107/LegacyEdgeSync/releases) | 查看包括 v0.3-test7 在内的历史测试版 |
-| [v1.0 更新记录](docs/CHANGELOG-v1.0.md) | 说明 v0.3-test8 自适应识别与保留的旧 Hook |
-| [v1.0 回归清单](docs/TESTING-v1.0.md) | 区分历史实测、离线测试与尚未完成的本版回归 |
+| **[v1.1.0-test2 四通道同步修复包](https://github.com/yuyu107/LegacyEdgeSync/releases/download/v1.1.0-test2/LegacyEdgeSync-v1.1.0-test2-Win7-Win81-x64-MultiChannel.zip)** | **Win7 SP1 x64 / Win8.1 x64**；Stable、Beta、Dev、Canary 四个精确 Edge 109 x64 构建 |
+| **[Windows 7 通道安装器本地生成工具](https://github.com/yuyu107/LegacyEdgeSync/releases/download/v1.1.0-test2/Edge109-Win7-ChannelInstaller-v0.1.0-test1-LocalGenerator.zip)** | 自备并校验旧版微软在线安装器，离线生成 Beta/Dev/Canary 的通道安装器测试副本；公开 ZIP **不含微软原始 EXE** |
+| [v1.1.0-test1](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.1.0-test1) | 历史 Win8.1 x64 四通道预发布版 |
+| [v1.0 Stable 历史兼容包](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.0) | Edge 109.0.1518.140 x86/x64 的历史兼容方案；请核对原版本的测试矩阵 |
 
-**发布前本地打包 ZIP 的 SHA-256（可用于核对下载文件）：**
+最新测试版的具体适配范围：
+
+| Edge 通道 | 指定 x64 构建 | Windows 7 SP1 x64 | Windows 8.1 x64 |
+| --- | --- | --- | --- |
+| Stable | `109.0.1518.140` | 已反馈同步成功 | 已反馈同步成功 |
+| Beta | `109.0.1518.55` | 已反馈同步成功 | 已反馈同步成功 |
+| Dev | `109.0.1518.12` | 已反馈同步成功 | 已反馈同步成功 |
+| Canary | `109.0.1518.0` | 已反馈同步成功 | 已反馈同步成功 |
+
+**注意：** 以上 8 组是特定环境实机反馈，并非长期稳定性或跨设备双向同步的保证；新四通道包不支持 x86、未知构建或原有配置直接修复。它使用独立测试配置，可能与已有 Edge 用户数据分离。
+
+### v1.1.0-test2 简要使用步骤
+
+1. 先在可恢复快照的 Win7/Win8.1 x64 虚拟机中安装相应的 Edge 109 **x64** 指定构建，不启用系统版本伪装。
+2. **完整解压**同步修复 ZIP，关闭所有 Edge 进程，运行 `00-检查四通道.cmd`。
+3. 选择对应的 `01-启动Stable.cmd`、`02-启动Beta.cmd`、`03-启动Dev.cmd` 或 `04-启动Canary.cmd`。
+4. 使用专用测试账户打开 `edge://sync-internals/`，观察 `Server Connection`、`Last Synced`，并运行对应的状态检查脚本确认 `patched>0`。使用测试收藏夹进行实际双端验证。
+
+Win7 上安装 Beta/Dev/Canary 的步骤见 [本地安装器生成说明](docs/EDGE109-WIN7-CHANNEL-INSTALLER.md)，第三方旧安装器参考来源：[360 软件宝库](https://baoku.360.cn/qbfl/2000000973.html?channel=9510140)。**该页面不是 Microsoft 官网**，请严格校验下载文件 SHA-256；生成的修改版安装器不再具有有效的原始微软签名。
+
+[完整 Release 正文](docs/RELEASE-v1.1.0-test2.md) · [更新记录](docs/CHANGELOG-v1.1.0-test2.md) · [实机回归记录](docs/TESTING-v1.1.0-test2.md) · [常见问题](docs/FAQ-v1.1.0-test2.md) · [校验值](docs/SHA256SUMS-v1.1.0-test2.txt)
+
+**发布附件 SHA-256（本地发布基线文件）：**
 
 ```text
-a4994f4315088057f32b79ae88b31eb7972713b43e0564db695eddda9dde303e  LegacyEdgeSync-v1.0-Win7-Win81-Universal.zip
+8b9a74c64d22cd55b7d4a0b6d3ad9b806e66875e605bdea6f7609e8bb126a2b2  LegacyEdgeSync-v1.1.0-test2-Win7-Win81-x64-MultiChannel.zip
+c4878d97fbe6f530d458ef693e854599976c2209b89241e93c7a1e141f3eeb2b  Edge109-Win7-ChannelInstaller-v0.1.0-test1-LocalGenerator.zip
 ```
-
-[主要二进制文件哈希](docs/SHA256SUMS-v1.0.txt)。已核实 GitHub Release 附件名称和大小（125174 字节），**尚未通过下载后的字节校验独立确认附件哈希**；哈希本身不代表安全认证。
 
 ## 项目解决什么问题？
 
@@ -42,7 +61,7 @@ LegacyEdgeSync 在启动浏览器时使用 `--sync-url` 指定测试可用的服
 
 详细背景：[同步故障与修复原理](docs/WHY-SYNC-FIX.md) · [研究记录](docs/RESEARCH.md) · [为什么暂不采用扩展内核路线](docs/WHY-NOT-EXTENDED-KERNEL.md)。
 
-## 使用方法（v1.0）
+## v1.0 历史版使用方法（x86 / x64）
 
 1. 使用 **Windows 7 SP1 / Windows 8.1** 的测试环境，安装 **Edge 109.0.1518.140** 对应 x86 或 x64 版本；建立虚拟机快照。
 2. 从 Release 下载并**完整解压 ZIP**，不要只复制根目录的 `LegacyEdgeSync.exe`。旧文件夹名 `Win7-x86/`、`Win7-x64/` 是按 **Edge 架构**区分，而非限制在 Win7 运行。
@@ -74,9 +93,9 @@ LegacyEdgeSync.exe --diagnose --lang=en
 
 不指定 `--lang` 时按 Windows 当前用户界面语言选择。完整说明见 [多语言功能](docs/MULTILINGUAL.md)。
 
-## 兼容性与验证情况
+## v1.0 历史兼容性与验证情况
 
-以下明确区分**早期版本的实测成果**和**v1.0 整合包的回归状态**。v1.0 源自 v0.3-test8，新增 x64 有界自适应识别，但尚未完成新 DLL 的 Windows 实机回归。
+以下只记录历史 v1.0 的状态；新四通道版本的验证情况请以 [v1.1.0-test2 回归清单](docs/TESTING-v1.1.0-test2.md) 为准。早期版本的实测成果与 v1.0 整合包的回归状态应明确区分。v1.0 源自 v0.3-test8，新增 x64 有界自适应识别，但尚未完成新 DLL 的 Windows 实机回归。
 
 | 操作系统 / Edge 架构 | 已记录的实验结果 | v1.0 整包状态 |
 | --- | --- | --- |
@@ -126,8 +145,8 @@ Microsoft Edge 是 Microsoft 的商标。本项目是非官方、独立的兼容
 
 ### English summary
 
-**LegacyEdgeSync v1.0** is now a published **experimental release** for Microsoft Edge **109.0.1518.140** on Windows 7 / 8.1. It selects x86/x64 hooks by the browser's actual PE architecture and includes an adaptive x64 request-header locator.
+**LegacyEdgeSync v1.1.0-test2** is the latest experimental pre-release for four specific Edge 109 x64 channel builds on Win7 SP1 / Win8.1 x64. **LegacyEdgeSync v1.0** remains a published **experimental release** for Microsoft Edge **109.0.1518.140** on Windows 7 / 8.1. It selects x86/x64 hooks by the browser's actual PE architecture and includes an adaptive x64 request-header locator.
 
 Earlier components demonstrated sync recovery on Win7 x86, Win7 x64, and Win8.1 x64. **The v1.0 adaptive bundle has not completed Windows runtime regression**; Win8.1 x86 remains untested. This tool is not a browser security update and has not passed a security audit; some launchers were flagged by antivirus heuristics.
 
-[Download v1.0](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.0) · [Sources](src/) · [Issues](https://github.com/yuyu107/LegacyEdgeSync/issues)
+[Download v1.1.0-test2](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.1.0-test2) · [Historical v1.0](https://github.com/yuyu107/LegacyEdgeSync/releases/tag/v1.0) · [Sources](src/) · [Issues](https://github.com/yuyu107/LegacyEdgeSync/issues)
